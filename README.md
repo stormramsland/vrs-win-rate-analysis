@@ -157,7 +157,7 @@ python3 add_vrs.py --matches my_matches.csv --vrs my_vrs_lookup.csv
 sibling folder `../cs2-vrs-swiss-monte-carlo`. `regression.py` needs pandas, numpy and
 matplotlib.
 
-## Credits
+## Credits and license
 
 - The evaluation method and the VRS model are Valve's
   ([counter-strike_regional_standings](https://github.com/ValveSoftware/counter-strike_regional_standings)).
@@ -166,3 +166,8 @@ matplotlib.
 - **Built with AI.** The code, analysis and documentation were written by
   [Claude Code](https://claude.com/claude-code) (Anthropic's Claude), working from my
   instructions: I chose the questions, data sources and method, and reviewed the results.
+
+The MIT license covers the code and results in this repository. The VRS model and the
+evaluation method remain Valve's, and the match data is not included.
+
+Licensed under the [MIT License](LICENSE).
