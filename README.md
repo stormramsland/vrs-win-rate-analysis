@@ -18,7 +18,7 @@ matches: 3,498 matches rated 1 star or more on HLTV.org, from January 2024 to No
 > [Claude Code](https://claude.com/claude-code) (Anthropic's Claude), working from my
 > instructions: I chose what to build, picked the data sources and the method, and reviewed
 > the results. The VRS rating update and win probability come from the port of Valve's
-> open-source standings model in cs2-vrs-swiss-monte-carlo, which was checked against it.
+> open-source standings model in vrs-swiss-monte-carlo, which was checked against it.
 
 ## Findings
 
@@ -69,7 +69,7 @@ so the slope is a ready-made **calibration factor**: it shrinks the VRS win chan
   and VRS points don't account for that.
 - **Use a different calibration per format.** One factor for all matches (like Valve's 0.80)
   still overrates favourites in BO1 and BO3. For a simulation such as
-  [cs2-vrs-swiss-monte-carlo](https://github.com/stormramsland/cs2-vrs-swiss-monte-carlo),
+  [vrs-swiss-monte-carlo](https://github.com/stormramsland/vrs-swiss-monte-carlo),
   that means a calibration slope of about 0.47 for BO1 matches and 0.61 for BO3. Major Swiss
   stages mix the two (BO1 for most rounds, BO3 for matches that decide advancement or
   elimination), so one value for the whole stage is a compromise.
@@ -91,7 +91,7 @@ so the slope is a ready-made **calibration factor**: it shrinks the VRS win chan
    (UTC), which already includes every match played on D−1.
    - **Several matches in one day:** a team's first match that day uses the D−1 points; each
      later match starts from the points after its previous one. These are computed with
-     `update_ratings()` from [`vrs_match.py`](https://github.com/stormramsland/cs2-vrs-swiss-monte-carlo/blob/main/src/cs2_vrs_swiss/vrs_match.py),
+     `update_ratings()` from [`vrs_match.py`](https://github.com/stormramsland/vrs-swiss-monte-carlo/blob/main/src/cs2_vrs_swiss/vrs_match.py),
      a Python port of the Glicko update in Valve's model.
    - **Team names:** teams are matched by name. Sometimes two rosters are ranked under the
      same name. In those cases the lineup that played decides: the roster sharing at least
@@ -151,7 +151,7 @@ script) with at least these columns:
 for the day before each match. It needs `vrs_match.py` from the sibling project.
 
 ```bash
-git clone https://github.com/stormramsland/cs2-vrs-swiss-monte-carlo ../cs2-vrs-swiss-monte-carlo
+git clone https://github.com/stormramsland/vrs-swiss-monte-carlo ../vrs-swiss-monte-carlo
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 
@@ -160,7 +160,7 @@ python3 add_vrs.py --matches my_matches.csv --vrs my_vrs_lookup.csv
 ```
 
 `add_vrs.py` uses only the Python standard library plus `vrs_match.py`, which it expects in a
-sibling folder `../cs2-vrs-swiss-monte-carlo`. `regression.py` needs pandas, numpy and
+sibling folder `../vrs-swiss-monte-carlo`. `regression.py` needs pandas, numpy and
 matplotlib.
 
 ## Credits and license

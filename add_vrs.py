@@ -7,7 +7,7 @@ Rules:
     includes every match played on D-1). Days are UTC dates.
   - If a team plays more than once on the same day, its first match uses the D-1 points,
     and each later match that day starts from the points after its previous match,
-    computed with update_ratings() from cs2-vrs-swiss-monte-carlo/vrs_match.py.
+    computed with update_ratings() from vrs-swiss-monte-carlo/vrs_match.py.
   - Matches are processed oldest -> newest.
   - HLTV's daily rankings start on 2024-01-01, so matches before 2024-01-02 get no points.
     Teams missing from the D-1 ranking get no points, and a match where either team has
@@ -19,7 +19,7 @@ Input:  hltv_bo1_1star_vrs.csv, data/vrs_prev_day.csv (vrs_date,team,vrs_points,
 Output: the VRS columns are written back into hltv_bo1_1star_vrs.csv (re-running replaces them)
 
 Usage:
-    python3 add_vrs.py [--vrs-repo ../cs2-vrs-swiss-monte-carlo]
+    python3 add_vrs.py [--vrs-repo ../vrs-swiss-monte-carlo]
 """
 
 from __future__ import annotations
@@ -32,12 +32,21 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 FIRST_VRS_DAY = "2024-01-01"
+# sibling folder with vrs_match.py; the old project name is still accepted
+VRS_REPO_NAMES = ("vrs-swiss-monte-carlo", "cs2-vrs-swiss-monte-carlo")
 NEW_FIELDS = ["vrs_date", "team1_vrs", "team2_vrs", "team1_vrs_win_prob",
               "team1_vrs_same_day_updates", "team2_vrs_same_day_updates"]
 
 
 def prev_day(iso: str) -> str:
     return (date.fromisoformat(iso) - timedelta(days=1)).isoformat()
+
+
+def default_vrs_repo() -> Path:
+    for name in VRS_REPO_NAMES:
+        if (HERE.parent / name / "src").is_dir():
+            return HERE.parent / name
+    return HERE.parent / VRS_REPO_NAMES[0]
 
 
 def fmt(v: float | None) -> str:
@@ -51,8 +60,9 @@ def main() -> None:
     p.add_argument("--matches", default=HERE / "hltv_bo1_1star_vrs.csv", type=Path)
     p.add_argument("--vrs", default=HERE / "data" / "vrs_prev_day.csv", type=Path)
     p.add_argument("--out", default=None, type=Path, help="Default: overwrite --matches")
-    p.add_argument("--vrs-repo", default=HERE.parent / "cs2-vrs-swiss-monte-carlo", type=Path,
-                   help="Path to the cs2-vrs-swiss-monte-carlo project (for vrs_match.py)")
+    p.add_argument("--vrs-repo", default=default_vrs_repo(), type=Path,
+                   help="Path to the vrs-swiss-monte-carlo project (for vrs_match.py; "
+                        "default: ../vrs-swiss-monte-carlo)")
     args = p.parse_args()
 
     sys.path.insert(0, str(args.vrs_repo / "src"))
