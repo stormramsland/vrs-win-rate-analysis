@@ -14,6 +14,12 @@ matches: 3,498 matches rated 1 star or more on HLTV.org, from January 2024 to No
 > Gambling involves risk of loss; only bet what you can afford to lose, and check that betting
 > is legal where you live.
 
+> **Built with AI.** The code, analysis and documentation in this project were written by
+> [Claude Code](https://claude.com/claude-code) (Anthropic's Claude), working from my
+> instructions: I chose what to build, picked the data sources and the method, and reviewed
+> the results. The VRS rating update and win probability come from the port of Valve's
+> open-source standings model in cs2-vrs-swiss-monte-carlo, which was checked against it.
+
 ## Findings
 
 | Format | Matches | Fitted line (observed vs. expected) | R² |
@@ -163,9 +169,6 @@ matplotlib.
   ([counter-strike_regional_standings](https://github.com/ValveSoftware/counter-strike_regional_standings)).
 - Match results and daily VRS standings as listed on HLTV.org. The underlying data is not
   redistributed.
-- **Built with AI.** The code, analysis and documentation were written by
-  [Claude Code](https://claude.com/claude-code) (Anthropic's Claude), working from my
-  instructions: I chose the questions, data sources and method, and reviewed the results.
 
 The MIT license covers the code and results in this repository. The VRS model and the
 evaluation method remain Valve's, and the match data is not included.
