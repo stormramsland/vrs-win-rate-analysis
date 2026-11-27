@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.DS_Store
+
+# Match-level data is kept locally and not published (see README, "What's in this repository")
+hltv_*_vrs.csv
+data/

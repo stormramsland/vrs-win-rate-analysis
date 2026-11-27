@@ -1,0 +1,4 @@
+format,matches,team_sides,bins,min_bin_n,slope,intercept,r2,slope_weighted_by_n,intercept_weighted_by_n,r2_weighted_by_n
+BO1,622,1244,20,26,0.4717,0.2759,0.8822,0.5141,0.2558,0.9151
+BO3,2798,5596,20,237,0.6089,0.2107,0.963,0.6133,0.2086,0.9677
+BO5,78,156,20,1,0.8559,0.0935,0.7373,1.0035,0.0233,0.638
